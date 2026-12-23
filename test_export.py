@@ -10,6 +10,11 @@ class ExportTests(unittest.TestCase):
         result = list(csv.reader(io.StringIO(export_people(rows), newline=""), strict=True))
         self.assertEqual(result, [["name", "team"], *rows])
 
+    def test_a_name_with_a_comma_and_quotes_round_trips(self):
+        rows = [['Li, Ada "Ace"', "X"]]
+        result = list(csv.reader(io.StringIO(export_people(rows), newline=""), strict=True))
+        self.assertEqual(result, [["name", "team"], *rows])
+
 
 if __name__ == "__main__":
     unittest.main()
